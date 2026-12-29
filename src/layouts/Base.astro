@@ -1,4 +1,5 @@
 ---
+import { link } from '../link';
 import '@fontsource/young-serif/latin-400.css';
 import '@fontsource-variable/archivo/wght.css';
 import '../styles/site.css';
@@ -31,25 +32,25 @@ const canonical = site.url ? new URL(here, site.url).href : undefined;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#b3202c" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     {showDrafts && <p class="draftbar">Draft copy. Items marked "Draft" and the empty reference spaces are left out of the public site.</p>}
     <header class:list={['band', 'top', { home }]}>
-      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="44" height="44" />{site.name}</a>
+      <a class="brand" href={link('/')}><img src={link('/favicon.svg')} alt="" width="44" height="44" />{site.name}</a>
       <nav aria-label="Main">
-        {nav.map(([label, href]) => <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        {nav.map(([label, href]) => <a href={link(href)} aria-current={here.startsWith(link(href)) ? 'page' : undefined}>{label}</a>)}
       </nav>
     </header>
     <main id="main"><slot /></main>
     <footer class="band foot">
       <div>
-        <p class="brand"><img src="/favicon.svg" alt="" width="44" height="44" />{site.name}</p>
+        <p class="brand"><img src={link('/favicon.svg')} alt="" width="44" height="44" />{site.name}</p>
         <p>{site.tagline}. {site.location}.</p>
       </div>
       <nav aria-label="Footer">
-        {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+        {nav.map(([label, href]) => <a href={link(href)}>{label}</a>)}
         {site.github && <a href={site.github}>GitHub</a>}
         {site.linkedin && <a href={site.linkedin}>LinkedIn</a>}
       </nav>

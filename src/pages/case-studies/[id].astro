@@ -1,4 +1,5 @@
 ---
+import { link } from '../../link';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ContactBand from '../../components/ContactBand.astro';
@@ -11,7 +12,7 @@ const { Content } = await render(c);
 const f = c.data.figure;
 ---
 <Base title={c.data.title} description={c.data.lesson}>
-  <section class="band head"><p class="back"><a href="/work/#case-studies">All case studies</a></p><h1>{c.data.title}</h1><p>{c.data.lesson}</p></section>
+  <section class="band head"><p class="back"><a href={link('/work/#case-studies')}>All case studies</a></p><h1>{c.data.title}</h1><p>{c.data.lesson}</p></section>
   <section class="band article">
     <div class="prose"><Content /></div>
     <aside>

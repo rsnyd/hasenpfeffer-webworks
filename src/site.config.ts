@@ -9,7 +9,9 @@ export const site = {
   location: 'Pennsylvania, working remotely across the US',
 
   // Leave a value empty and the site hides whatever depends on it.
-  url: '', // for example https://example.com, once there is a domain
+  // The web address. With your own domain, put it in `url` and set `base` to ''.
+  url: 'https://rsnyd.github.io',
+  base: '/hasenfeffer-webworks',
   email: '', // a business address
   formEndpoint: '', // the address of a form service, if you want a contact form
   github: 'https://github.com/rsnyd',

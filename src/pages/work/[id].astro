@@ -1,4 +1,5 @@
 ---
+import { link } from '../../link';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import HexSign from '../../components/HexSign.astro';
@@ -14,7 +15,7 @@ const d = p.data;
 ---
 <Base title={d.title} description={d.summary}>
   <section class="band head project">
-    <div><p class="back"><a href="/work/">All work</a></p><h1>{d.title}</h1><p>{d.summary}</p></div>
+    <div><p class="back"><a href={link('/work/')}>All work</a></p><h1>{d.title}</h1><p>{d.summary}</p></div>
     <HexSign n={d.order} />
   </section>
   <section class="band article">
@@ -25,7 +26,7 @@ const d = p.data;
       {d.built_with.length > 0 && <div><dt>Built with</dt><dd>{d.built_with.join(', ')}</dd></div>}
       {d.repo && <div><dt>Code</dt><dd><a href={d.repo}>View on GitHub</a></dd></div>}
       {d.demo && <div><dt>Demo</dt><dd><a href={d.demo}>Open the demo</a></dd></div>}
-      {study && <div><dt>Results</dt><dd><a href={`/case-studies/${study.id}/`}>{study.data.title}</a></dd></div>}
+      {study && <div><dt>Results</dt><dd><a href={link(`/case-studies/${study.id}/`)}>{study.data.title}</a></dd></div>}
     </dl>
   </section>
   <ContactBand />
