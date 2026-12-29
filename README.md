@@ -31,7 +31,7 @@ Each content folder has a `_template.md` or an existing file to copy. Files that
 
 ## What stays off the site
 
-- A case study with `permission: waiting` is left out of `npm run build`. Change it to `cleared` once everyone named in it has agreed. Keep the text itself out of this repo until then, because the repo is public.
+- A case study with `show: false` is left out of `npm run build`. Its text can still be read in this repo.
 - A reference shows only with `agreed: true`. With none, the References page and its menu link disappear.
 - A project's `todo` note never appears on the site.
 

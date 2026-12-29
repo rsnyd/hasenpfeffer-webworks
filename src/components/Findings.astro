@@ -14,7 +14,7 @@ const H = `h${level}`;
       <div>
         <H><a href={`/case-studies/${c.id}/`}>{c.data.title}</a></H>
         <p>{c.data.lesson}</p>
-        <p class="where">{c.data.where}{c.data.permission === 'waiting' && <b class="draft">Draft: waiting for an OK</b>}</p>
+        <p class="where">{c.data.where}{!c.data.show && <b class="draft">Draft</b>}</p>
       </div>
     </li>
   ))}

@@ -6,7 +6,7 @@ const byOrder = (a: { data: { order: number } }, b: { data: { order: number } })
 export const getProjects = async () => (await getCollection('projects')).sort(byOrder);
 
 export const getCaseStudies = async () =>
-  (await getCollection('case-studies', (c) => showDrafts || c.data.permission !== 'waiting')).sort(byOrder);
+  (await getCollection('case-studies', (c) => showDrafts || c.data.show)).sort(byOrder);
 
 let references: ReturnType<typeof loadReferences> | undefined;
 const loadReferences = async () => (await getCollection('references', (r) => r.data.agreed)).sort(byOrder);

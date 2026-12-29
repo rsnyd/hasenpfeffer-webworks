@@ -16,7 +16,7 @@ export const site = {
   linkedin: '',
 };
 
-// Draft material (work waiting for an OK, empty reference slots) shows only
+// Draft material (unfinished case studies, empty reference slots) shows only
 // when SHOW_DRAFTS is set: `npm run dev` and `npm run build:drafts`.
 // `npm run build` makes the public site and leaves all of it out.
 export const showDrafts = Boolean(process.env.SHOW_DRAFTS);

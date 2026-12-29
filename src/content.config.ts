@@ -29,8 +29,8 @@ const caseStudies = defineCollection({
     order: z.number(),
     lesson: z.string(),
     where: z.string(),
-    // 'own work' and 'cleared' are public. 'waiting' stays out of the public site.
-    permission: z.enum(['own work', 'cleared', 'waiting']),
+    // false keeps a case study out of the built site. Draft builds still show it.
+    show: z.boolean(),
     figure: z.object({ from: z.string().optional(), to: z.string(), label: z.string() }).optional(),
     todo: z.string().optional(),
   }),

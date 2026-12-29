@@ -2,7 +2,7 @@
 title: Finding out whether better search gives better answers
 order: 1
 where: Own project
-permission: own work
+show: true
 lesson: The fancy option lost until one more step was added. Only the test set showed it.
 figure: { from: "4.11", to: "4.32", label: "average answer score out of 5, plain search against the best of three" }
 ---

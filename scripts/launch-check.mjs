@@ -10,14 +10,14 @@ const read = (dir) =>
     .map((f) => {
       const head = fs.readFileSync(path.join('src/content', dir, f), 'utf8').split('---')[1];
       const get = (k) => head.match(new RegExp(`^${k}:\\s*(.+)$`, 'm'))?.[1].replace(/\s+#.*$/, '').replace(/^["']|["']$/g, '');
-      return { file: `src/content/${dir}/${f}`, title: get('title'), permission: get('permission'), status: get('status'), agreed: get('agreed'), todo: get('todo') };
+      return { file: `src/content/${dir}/${f}`, title: get('title'), show: get('show'), status: get('status'), agreed: get('agreed'), todo: get('todo') };
     });
 
 const left = [];
 if (!site.email && !site.formEndpoint) left.push('Contact: add a business email or a form service in src/site.config.ts.');
 if (!site.url) left.push('Address: add the domain in src/site.config.ts once you have one.');
 if (!read('references').some((r) => r.agreed === 'true')) left.push('References: none yet. Copy src/content/references/_template.md for each one.');
-for (const c of read('case-studies')) if (c.permission === 'waiting') left.push(`Case study held back: ${c.title}. ${c.todo ?? ''} (${c.file})`);
+for (const c of read('case-studies')) if (c.show !== 'true') left.push(`Case study not shown yet: ${c.title}. ${c.todo ?? ''} (${c.file})`);
 for (const p of read('projects')) if (p.todo) left.push(`Project "${p.title}" (${p.status}): ${p.todo} (${p.file})`);
 
 console.log(left.length ? `${left.length} things left before this site is ready:\n` : 'Nothing left on the list.');

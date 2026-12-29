@@ -16,7 +16,7 @@ const f = c.data.figure;
     <div class="prose"><Content /></div>
     <aside>
       {f && <p class="figure"><strong>{f.from && <><span>{f.from}</span> <i>to</i> </>}<span>{f.to}</span></strong>{f.label}</p>}
-      <p class="where">{c.data.where}{c.data.permission === 'waiting' && <b class="draft">Draft: waiting for an OK</b>}</p>
+      <p class="where">{c.data.where}{!c.data.show && <b class="draft">Draft</b>}</p>
     </aside>
   </section>
   <ContactBand />
