@@ -1,0 +1,18 @@
+{
+  "name": "hasenfeffer-webworks",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "SHOW_DRAFTS=1 astro dev",
+    "build": "astro build",
+    "build:drafts": "SHOW_DRAFTS=1 OUT_DIR=dist-drafts astro build && node scripts/portable.mjs dist-drafts",
+    "launch-check": "node scripts/launch-check.mjs",
+    "art": "node art/draw.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "6.0.1",
+    "@fontsource/young-serif": "6.0.1",
+    "astro": "7.5.2"
+  }
+}

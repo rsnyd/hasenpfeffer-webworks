@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { site } from '../site.config';
+---
+<Base title="About" description={`${site.owner}, applied AI consultant for Drupal and e-commerce.`}>
+  <section class="band head"><h1>About Rob Snyder</h1><p>A Drupal developer with more than 20 years of live websites, now putting AI to work on them.</p></section>
+  <section class="band article">
+    <div class="prose">
+      <p>I build and look after the Drupal Commerce store at Spices Inc, a spice company with about 13,000 products. When AI tools started promising to write product copy, answer questions and speed up code, I wanted to know which of those promises hold up.</p>
+      <p>The only way to tell is to test them, so that is how I work: a set of real questions or real products first, then the build.</p>
+      <h2>Before this</h2>
+      <p>From 2009 to 2021 I worked with Search Associates, which places teachers in international schools. I led the launch and redesign of several of its sites, from the first requirements to go-live.</p>
+      <h2>The name</h2>
+      <p>It plays on hasenpfeffer, a peppery hare stew from German kitchens: hares for the sign, pepper for the spice trade. The sign borrows from the painted barn stars of Pennsylvania. Its three hares share three ears between them, an old puzzle found on buildings from China to England.</p>
+    </div>
+    <dl>
+      <div><dt>Where</dt><dd>{site.location}</dd></div>
+      <div><dt>Studied</dt><dd>Master's degrees in computer science and instructional technology, and a bachelor's in biology</dd></div>
+      <div><dt>Works in</dt><dd>Drupal 11, Drupal Commerce, Python, Claude and other language models</dd></div>
+      {site.github && <div><dt>Code</dt><dd><a href={site.github}>GitHub</a></dd></div>}
+    </dl>
+  </section>
+  <ContactBand />
+</Base>

@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import { getReferences } from '../data';
+const refs = await Promise.all((await getReferences()).map(async (r) => ({ ...r, ...(await render(r)) })));
+---
+{refs.length > 0 ? (
+  <div class="quotes">
+    {refs.map(({ data, Content }) => (
+      <figure>
+        <blockquote><Content /></blockquote>
+        <figcaption><strong>{data.name}</strong>{data.role}, {data.company}</figcaption>
+      </figure>
+    ))}
+  </div>
+) : (
+  <div class="quotes empty">
+    {['A past client', 'A colleague', 'A partner agency'].map((who) => (
+      <figure>
+        <blockquote><p>This space is for a real quote, in the person's own words, once they have agreed to it.</p></blockquote>
+        <figcaption><strong>{who}</strong>Name, role and company</figcaption>
+      </figure>
+    ))}
+  </div>
+)}

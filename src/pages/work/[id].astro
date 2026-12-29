@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HexSign from '../../components/HexSign.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { getProjects, getCaseStudies, statusLabel } from '../../data';
+export async function getStaticPaths() {
+  const [projects, studies] = await Promise.all([getProjects(), getCaseStudies()]);
+  return projects.map((p) => ({ params: { id: p.id }, props: { p, study: studies.find((s) => s.id === p.data.case_study) } }));
+}
+const { p, study } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+---
+<Base title={d.title} description={d.summary}>
+  <section class="band head project">
+    <div><p class="back"><a href="/work/">All work</a></p><h1>{d.title}</h1><p>{d.summary}</p></div>
+    <HexSign n={d.order} />
+  </section>
+  <section class="band article">
+    <div class="prose"><Content />{d.disclaimer && <p class="small">{d.disclaimer}</p>}</div>
+    <dl>
+      <div><dt>Status</dt><dd>{statusLabel[d.status]}</dd></div>
+      <div><dt>Kind</dt><dd>{d.kind}</dd></div>
+      {d.built_with.length > 0 && <div><dt>Built with</dt><dd>{d.built_with.join(', ')}</dd></div>}
+      {d.repo && <div><dt>Code</dt><dd><a href={d.repo}>View on GitHub</a></dd></div>}
+      {d.demo && <div><dt>Demo</dt><dd><a href={d.demo}>Open the demo</a></dd></div>}
+      {study && <div><dt>Results</dt><dd><a href={`/case-studies/${study.id}/`}>{study.data.title}</a></dd></div>}
+    </dl>
+  </section>
+  <ContactBand />
+</Base>

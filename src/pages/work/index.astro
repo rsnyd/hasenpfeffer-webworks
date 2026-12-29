@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Projects from '../../components/Projects.astro';
+import Findings from '../../components/Findings.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { getProjects, getCaseStudies } from '../../data';
+const [projects, studies] = await Promise.all([getProjects(), getCaseStudies()]);
+---
+<Base title="Work" description="Portfolio projects and case studies in applied AI, Drupal and e-commerce.">
+  <section class="band head"><h1>Work</h1><p>Portfolio projects show what I build. Case studies show what I learned, with the numbers.</p></section>
+  <section class="band" id="portfolio"><h2>Portfolio</h2><Projects projects={projects} /></section>
+  <section class="band mustard" id="case-studies"><h2>Case studies</h2><Findings studies={studies} /></section>
+  <ContactBand />
+</Base>

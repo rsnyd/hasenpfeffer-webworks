@@ -1,0 +1,18 @@
+---
+import HexSign from './HexSign.astro';
+import { statusLabel } from '../data';
+const { projects, level = 3 } = Astro.props;
+const H = `h${level}`;
+---
+<ul class="projects">
+  {projects.map((p: any) => (
+    <li>
+      <a href={`/work/${p.id}/`}>
+        <span class={`field f${p.data.order % 3}`}><HexSign n={p.data.order} /></span>
+        <span class="meta">{p.data.kind}<b class={p.data.status.replace(' ', '-')}>{statusLabel[p.data.status as keyof typeof statusLabel]}</b></span>
+        <H>{p.data.title}</H>
+      </a>
+      <p>{p.data.summary}</p>
+    </li>
+  ))}
+</ul>

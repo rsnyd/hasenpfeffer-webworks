@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Projects from '../components/Projects.astro';
+import Findings from '../components/Findings.astro';
+import References from '../components/References.astro';
+import Steps from '../components/Steps.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { services } from '../services';
+import { getProjects, getCaseStudies, getReferences } from '../data';
+import { showDrafts } from '../site.config';
+const [projects, studies, refs] = await Promise.all([getProjects(), getCaseStudies(), getReferences()]);
+---
+<Base home>
+  <section class="band hero">
+    <div>
+      <h1>AI for Drupal and online stores, tested before you pay for it</h1>
+      <p>I'm Rob Snyder. I build AI features into Drupal and e-commerce sites, and I try them on your own content first, so you know what works before you commit to the full build.</p>
+      <p class="acts"><a class="button" href="/work/">See the work</a><a class="text" href="/contact/">Talk about a project</a></p>
+    </div>
+    <img src="/barn-star.svg" width="640" height="640" alt="A painted barn star with three running hares that share three ears" />
+  </section>
+
+  <section class="band">
+    <h2>What I can do for you</h2>
+    <div class="cols">
+      {services.map((s) => (
+        <div><h3><a href={`/services/#${s.id}`}>{s.title}</a></h3><p>{s.short}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band mustard">
+    <h2>What the tests showed</h2>
+    <Findings studies={studies.slice(0, 3)} />
+    {studies.length > 3 && <p><a class="text" href="/work/#case-studies">All case studies</a></p>}
+  </section>
+
+  <section class="band">
+    <h2>Portfolio</h2>
+    <p class="lead">Six projects, from planned to finished. Each one says plainly how far along it is.</p>
+    <Projects projects={projects} />
+  </section>
+
+  <section class="band green">
+    <h2>How a project runs</h2>
+    <Steps />
+  </section>
+
+  {(refs.length > 0 || showDrafts) && (
+    <section class="band">
+      <h2>References</h2>
+      <References />
+    </section>
+  )}
+  <ContactBand />
+</Base>

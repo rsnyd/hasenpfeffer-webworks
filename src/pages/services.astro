@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Steps from '../components/Steps.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { services } from '../services';
+---
+<Base title="Services" description="AI for Drupal and Commerce sites, assistants that answer from your documents, and safe habits for coding with AI.">
+  <section class="band head"><h1>Services</h1><p>Three things I do, each starting with a test on your own content.</p></section>
+  {services.map((s, i) => (
+    <section class:list={['band', 'service', { tint: i % 2 }]} id={s.id}>
+      <div><h2>{s.title}</h2><p class="lead">{s.short}</p><p><strong>Good for:</strong> {s.who}</p></div>
+      <ul class="ticks">{s.get.map((g) => <li>{g}</li>)}</ul>
+    </section>
+  ))}
+  <section class="band green"><h2>How a project runs</h2><Steps /></section>
+  <section class="band">
+    <h2>What I won't do</h2>
+    <div class="cols two">
+      <div><h3>Ship AI nobody measured</h3><p>If there is no test, there is no way to know whether it helps. The test comes first, every time.</p></div>
+      <div><h3>Let AI make up your facts</h3><p>Prices, ingredients and specifications come from your product data. AI can help with the wording around them.</p></div>
+    </div>
+  </section>
+  <ContactBand />
+</Base>

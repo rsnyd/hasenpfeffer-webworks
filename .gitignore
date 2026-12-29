@@ -63,3 +63,11 @@
 /drush
 /drupal.phar
 /drupal
+
+# Website build
+node_modules/
+dist/
+dist-drafts/
+.astro/
+.env
+.DS_Store

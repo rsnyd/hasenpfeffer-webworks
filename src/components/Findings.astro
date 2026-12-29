@@ -1,0 +1,21 @@
+---
+const { studies, level = 3 } = Astro.props;
+const H = `h${level}`;
+---
+<ul class="findings">
+  {studies.map((c: any) => (
+    <li>
+      {c.data.figure && (
+        <p class="figure">
+          <strong>{c.data.figure.from && <><span>{c.data.figure.from}</span> <i>to</i> </>}<span>{c.data.figure.to}</span></strong>
+          {c.data.figure.label}
+        </p>
+      )}
+      <div>
+        <H><a href={`/case-studies/${c.id}/`}>{c.data.title}</a></H>
+        <p>{c.data.lesson}</p>
+        <p class="where">{c.data.where}{c.data.permission === 'waiting' && <b class="draft">Draft: waiting for an OK</b>}</p>
+      </div>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, showDrafts } from '../site.config';
+---
+<Base title="Contact" description="Start a conversation about an AI or Drupal project.">
+  <section class="band head"><h1>Let's talk about your project</h1><p>Tell me what you are trying to do and what is in the way. You don't need a brief.</p></section>
+  <section class="band article">
+    <div class="prose">
+      {site.formEndpoint && (
+        <form action={site.formEndpoint} method="post">
+          <label>Your name<input id="name" name="name" autocomplete="name" required /></label>
+          <label>Email<input id="email" name="email" type="email" autocomplete="email" required /></label>
+          <label>What are you trying to do?<textarea id="message" name="message" rows="6" required></textarea></label>
+          <button class="button" type="submit">Send</button>
+        </form>
+      )}
+      {site.email && <p>Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>}
+      {!site.email && !site.formEndpoint && (showDrafts
+        ? <p class="gap">Your business email or contact form goes here. Add it in <code>src/site.config.ts</code>.</p>
+        : <p>You can reach me through <a href={site.github}>my GitHub profile</a>.</p>)}
+      <h2>Useful things to mention</h2>
+      <ul>
+        <li>What your site runs on, and roughly how big it is</li>
+        <li>What you have already tried with AI, if anything</li>
+        <li>What a good result would change for you or your customers</li>
+      </ul>
+    </div>
+    <dl><div><dt>Where</dt><dd>{site.location}</dd></div></dl>
+  </section>
+</Base>

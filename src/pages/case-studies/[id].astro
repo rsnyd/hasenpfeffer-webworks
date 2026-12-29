@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { getCaseStudies } from '../../data';
+export async function getStaticPaths() {
+  return (await getCaseStudies()).map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const { Content } = await render(c);
+const f = c.data.figure;
+---
+<Base title={c.data.title} description={c.data.lesson}>
+  <section class="band head"><p class="back"><a href="/work/#case-studies">All case studies</a></p><h1>{c.data.title}</h1><p>{c.data.lesson}</p></section>
+  <section class="band article">
+    <div class="prose"><Content /></div>
+    <aside>
+      {f && <p class="figure"><strong>{f.from && <><span>{f.from}</span> <i>to</i> </>}<span>{f.to}</span></strong>{f.label}</p>}
+      <p class="where">{c.data.where}{c.data.permission === 'waiting' && <b class="draft">Draft: waiting for an OK</b>}</p>
+    </aside>
+  </section>
+  <ContactBand />
+</Base>

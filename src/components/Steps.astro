@@ -1,0 +1,4 @@
+---
+import { steps } from '../services';
+---
+<ol class="steps">{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>

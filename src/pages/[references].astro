@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import References from '../components/References.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { getReferences } from '../data';
+import { showDrafts } from '../site.config';
+// The page exists only when there is a reference to show, or in a draft build.
+export async function getStaticPaths() {
+  const show = showDrafts || (await getReferences()).length > 0;
+  return show ? [{ params: { references: 'references' } }] : [];
+}
+---
+<Base title="References" description="What people who have worked with Rob Snyder say.">
+  <section class="band head"><h1>References</h1><p>From people who have worked with me, in their own words.</p></section>
+  <section class="band"><References /></section>
+  <ContactBand />
+</Base>
