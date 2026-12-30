@@ -1,7 +1,7 @@
 // The one place for the company name and contact details.
 // Change the name here and it changes on every page, title and footer.
 export const site = {
-  name: 'hasenfeffer webworks',
+  name: 'hasenpfeffer webworks',
   owner: 'Rob Snyder',
   tagline: 'Applied AI for Drupal and e-commerce',
   description:

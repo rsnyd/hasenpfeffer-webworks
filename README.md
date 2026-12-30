@@ -1,4 +1,4 @@
-# hasenfeffer webworks
+# hasenpfeffer webworks
 
 The company website: services, portfolio, case studies, references and contact. It is a static site built with [Astro](https://astro.build), so it costs little to host, has no database to patch, and every project or reference is one small text file.
 
