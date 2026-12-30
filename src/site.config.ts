@@ -11,7 +11,7 @@ export const site = {
   // Leave a value empty and the site hides whatever depends on it.
   // The web address. With your own domain, put it in `url` and set `base` to ''.
   url: 'https://rsnyd.github.io',
-  base: '/hasenfeffer-webworks',
+  base: '/hasenpfeffer-webworks',
   email: '', // a business address
   formEndpoint: '', // the address of a form service, if you want a contact form
   github: 'https://github.com/rsnyd',
